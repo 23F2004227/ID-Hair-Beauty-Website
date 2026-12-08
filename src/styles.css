@@ -1,0 +1,228 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-ivory: var(--ivory);
+  --color-champagne: var(--champagne);
+  --color-beige: var(--beige);
+  --color-taupe: var(--taupe);
+  --color-espresso: var(--espresso);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.125rem;
+  --ivory: oklch(0.972 0.009 84.6);
+  --champagne: oklch(0.913 0.022 76.2);
+  --beige: oklch(0.835 0.035 72.5);
+  --taupe: oklch(0.681 0.025 67.3);
+  --espresso: oklch(0.259 0.019 48.6);
+  --whatsapp: oklch(0.773 0.196 150.3);
+  --whatsapp-hover: oklch(0.71 0.185 148.5);
+  --whatsapp-foreground: oklch(1 0 0);
+  --background: var(--ivory);
+  --foreground: var(--espresso);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--espresso);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--espresso);
+  --primary: var(--espresso);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--champagne);
+  --secondary-foreground: var(--espresso);
+  --muted: var(--champagne);
+  --muted-foreground: oklch(0.5 0.022 60);
+  --accent: var(--beige);
+  --accent-foreground: var(--espresso);
+  --destructive: oklch(0.5 0.12 30);
+  --destructive-foreground: var(--ivory);
+  --border: oklch(0.259 0.019 48.6 / 14%);
+  --input: oklch(0.259 0.019 48.6 / 22%);
+  --ring: var(--taupe);
+  --chart-1: var(--espresso); --chart-2: var(--taupe); --chart-3: var(--beige); --chart-4: var(--champagne); --chart-5: oklch(0.5 0.022 60);
+  --sidebar: var(--ivory); --sidebar-foreground: var(--espresso); --sidebar-primary: var(--espresso); --sidebar-primary-foreground: var(--ivory);
+  --sidebar-accent: var(--champagne); --sidebar-accent-foreground: var(--espresso); --sidebar-border: oklch(0.259 0.019 48.6 / 14%); --sidebar-ring: var(--taupe);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* Motion: reveal states toggled by data-revealed */
+.reveal-fade { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease-editorial), transform 1s var(--ease-editorial); }
+.reveal-fade[data-revealed="true"] { opacity: 1; transform: none; }
+.reveal-mask { display: block; overflow: hidden; }
+.reveal-mask > span { display: block; transform: translateY(105%); transition: transform 1.1s var(--ease-editorial); }
+.reveal-mask[data-revealed="true"] > span { transform: none; }
+.reveal-image { overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path 1.4s var(--ease-editorial); }
+.reveal-image img { transform: scale(1.12); transition: transform 1.8s var(--ease-editorial); }
+.reveal-image[data-revealed="true"] { clip-path: inset(0 0 0 0); }
+.reveal-image[data-revealed="true"] img { transform: scale(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-fade, .reveal-mask > span, .reveal-image, .reveal-image img { transition: none; opacity: 1; transform: none; clip-path: none; }
+}
+
+.hero-zoom { animation: hero-zoom 2.4s var(--ease-editorial) both; }
+@keyframes hero-zoom { from { transform: scale(1.08); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero-zoom { animation: none; } }
+.lightbox-img { animation: lb-in 0.6s var(--ease-editorial) both; }
+@keyframes lb-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lightbox-img { animation: none; } }
+html { scroll-padding-top: 5rem; }
+
+/* ---- Phase 6 finishing ---- */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.6s var(--ease-editorial), color 0.4s;
+  &:hover, &:focus-visible { background-size: 100% 1px; }
+}
+.link-draw { box-shadow: inset 0 -1px 0 color-mix(in oklab, currentColor 25%, transparent); }
+nav .link-draw { box-shadow: none; }
+.link-draw-on { background-size: 100% 1px; }
+
+@utility btn-lift {
+  transition: background-color 0.5s var(--ease-editorial), color 0.5s var(--ease-editorial), border-color 0.5s var(--ease-editorial), transform 0.5s var(--ease-editorial), box-shadow 0.5s var(--ease-editorial), opacity 0.7s var(--ease-editorial);
+  &:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -14px color-mix(in oklab, var(--espresso) 55%, transparent); }
+  &:active { transform: translateY(0) scale(0.98); }
+  &:focus-visible { outline: 2px solid var(--taupe); outline-offset: 3px; }
+}
+
+.title-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px; background-position: 0 92%; background-repeat: no-repeat;
+  transition: background-size 0.7s var(--ease-editorial);
+}
+.group:hover .title-draw { background-size: 100% 1px; }
+
+.hover-zoom .reveal-image { position: relative; }
+.hover-zoom .reveal-image::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: color-mix(in oklab, var(--espresso) 10%, transparent);
+  transition: opacity 1s var(--ease-editorial);
+}
+.group:hover .hover-zoom .reveal-image::after, .group:focus-visible .hover-zoom .reveal-image::after { opacity: 0; }
+.group:hover .hover-zoom .reveal-image[data-revealed="true"] img,
+.group:focus-visible .hover-zoom .reveal-image[data-revealed="true"] img { transform: scale(1.05); }
+.group .hover-zoom .reveal-image[data-revealed="true"] img { transition: transform 1.6s var(--ease-editorial); }
+
+.skip-link {
+  position: fixed; left: 1rem; top: 1rem; z-index: 70; transform: translateY(-200%);
+  background: var(--espresso); color: var(--ivory); padding: 0.75rem 1.25rem; border-radius: 9999px;
+  font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; transition: transform 0.3s;
+}
+.skip-link:focus { transform: none; }
+:focus-visible { outline-color: var(--taupe); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-lift:hover, .btn-lift:active { transform: none; }
+  .group:hover .hover-zoom .reveal-image[data-revealed="true"] img { transform: none; }
+  .link-draw, .title-draw { transition: none; }
+}
+
+/* ---- Photo marquee ---- */
+.marquee-track { animation: marquee 70s linear infinite; will-change: transform; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track, .marquee:focus .marquee-track, .marquee[data-paused="true"] .marquee-track { animation-play-state: paused; }
+@media (max-width: 767px) { .marquee-track { animation-duration: 50s; } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
+  .marquee-set[aria-hidden="true"], .marquee-toggle { display: none; }
+}
